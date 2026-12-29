@@ -1,10 +1,14 @@
+
 import express from "express";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
+import cors from "cors";
 
 const app = express();
-const PORT = 8000;
+const PORT = 5500;
+
 app.use(express.json());
+app.use(cors());
 
 app.get("/", (req, res) => {
   res.send("ok");
@@ -135,7 +139,7 @@ app.delete("/todos/:id", async (req, res) => {
 
   let todos = await getTodosFromFile();
 
-//   [1, 3, 5,6] => filter => 5 => after filter => [1,3,6] => save in file
+  //   [1, 3, 5,6] => filter => 5 => after filter => [1,3,6] => save in file
 
   const deleteTodo = todos.find((todo) => todo.id === id);
 
